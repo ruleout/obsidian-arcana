@@ -1195,5 +1195,380 @@ container.appendChild(journalPanel);
   }
 })();
 </script>
+<style>
+  /* Featured Daily Lore Teaser Banner */
+  .lore-teaser {
+    background: linear-gradient(135deg, rgba(21, 16, 28, 0.95), rgba(122, 20, 45, 0.22));
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 8px;
+    padding: 1.15rem 1.5rem;
+    margin-bottom: 1.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.7);
+  }
+  .lore-teaser-label {
+    font-family: 'Cinzel', serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #d4af37;
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .lore-teaser-title {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 1.1rem;
+    color: #f3d576;
+  }
+
+  /* Full Story Grimoire Reader */
+  .lore-scroll {
+    background: linear-gradient(180deg, #16111f 0%, #0a080e 100%);
+    border: 1px solid #d4af37;
+    outline: 1px solid rgba(212, 175, 55, 0.2);
+    outline-offset: -7px;
+    border-radius: 10px;
+    padding: 2.2rem 2rem;
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), inset 0 0 35px rgba(122, 20, 45, 0.16);
+    margin-bottom: 2rem;
+  }
+  .lore-category {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #968c9e;
+    text-align: center;
+    margin-bottom: 0.5rem;
+  }
+  .lore-heading {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 1.65rem;
+    color: #f3d576;
+    text-align: center;
+    margin-bottom: 0.4rem;
+    letter-spacing: 0.05em;
+  }
+  .lore-subtitle {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 1.6rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  }
+  .lore-body p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1.22rem;
+    line-height: 1.8;
+    color: #eae2d3;
+    margin-bottom: 1.2rem;
+  }
+  .lore-body p:first-of-type::first-letter {
+    font-family: 'Cinzel Decorative', Georgia, serif;
+    font-size: 3rem;
+    float: left;
+    line-height: 0.85;
+    padding-right: 0.6rem;
+    color: #f3d576;
+  }
+
+  /* Attached Book Affiliate Box */
+  .lore-book-box {
+    margin-top: 2rem;
+    background: rgba(5, 4, 7, 0.85);
+    border: 1px solid rgba(212, 175, 55, 0.45);
+    border-radius: 8px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+  }
+  .lore-book-info {
+    flex: 1;
+    min-width: 240px;
+  }
+  .lore-book-badge {
+    font-family: 'Cinzel', serif;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #d4af37;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+  .lore-book-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.12rem;
+    color: #f3d576;
+    margin-bottom: 0.35rem;
+  }
+  .lore-book-desc {
+    font-size: 1.05rem;
+    color: #968c9e;
+    line-height: 1.5;
+  }
+
+  .lore-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+</style>
+
+<script>
+(function() {
+  // =========================================================================
+  // DAILY MYTHS & LEGENDS — Replace "#" in bookUrl with your Amazon UK links
+  // =========================================================================
+  var legends = [
+    {
+      cat: "British Folklore & Mystery",
+      title: "The Green Children of Woolpit",
+      sub: "Suffolk, 12th Century — Strangers from a Sunless Land",
+      paragraphs: [
+        "During the reign of King Stephen, harvesters reaping fields near the village of Woolpit in Suffolk discovered two children—a brother and sister—weeping beside the ancient wolf-pits. Their skin was tinged a vivid, unmistakable green, and they wore garments woven from an unfamiliar fabric no villager recognised.",
+        "Taken into the manor of Sir Richard de Calne, the children refused all bread and meat for days, nearly starving until they discovered raw green beans, which they devoured eagerly. Over time, the boy grew weak and died, but the girl survived, learned English, and watched her emerald skin slowly fade.",
+        "When questioned about her origins, she spoke of 'St Martin's Land'—a subterranean realm where no sun ever rose, bathed only in perpetual twilight, separated from our world by a vast, shimmering river. Whether lost travellers from another dimension or victims of medieval poisoning, the Green Children remain Britain's strangest recorded enigma."
+      ],
+      bookTitle: "The Lore of the Land: A History of England's People-Place Legends",
+      bookDesc: "Explore centuries of eerie British parish folklore, subterranean mysteries, and haunted landscapes in paperback.",
+      bookBtn: "Read the Full British Folklore Book \u2192",
+      bookUrl: "#"
+    },
+    {
+      cat: "Dark Deities & Crossroads",
+      title: "Hecate: Torchbearer of the Threefold Path",
+      sub: "Ancient Greece — Goddess of Witchcraft, Ghosts & Thresholds",
+      paragraphs: [
+        "Where three roads meet under a moonless sky, ancient travellers left offerings of garlic, honey, and black lamb at stone shrines called Hekataia. Unlike the Olympian gods confined to sunlit peaks, Hecate held dominion over earth, sea, and starry sky—and walked freely through the Underworld.",
+        "Bearing twin blazing torches and accompanied by spectral hounds, she guided Demeter through the dark to rescue Persephone, earning her title as psychopomp—she who guides restless spirits across thresholds. To witches of Thessaly and modern practitioners alike, Hecate is the keeper of keys, liminal spaces, and shadow transformation.",
+        "Whenever you stand at a life crossroads uncertain which path to take, tradition holds that Hecate lights the way—not by removing the dark, but by handing you the torch."
+      ],
+      bookTitle: "Hekate: Goddess of Witches by Courtney Weber",
+      bookDesc: "A bestselling deep dive into Hecate's ancient history, crossroads rituals, symbols, and modern shadow work.",
+      bookBtn: "Explore the Hecate Grimoire \u2192",
+      bookUrl: "#"
+    },
+    {
+      cat: "Occult Grimoires & Ceremonial Magic",
+      title: "The Seal & Lesser Key of King Solomon",
+      sub: "Jerusalem & Medieval Europe — Binding the 72 Spirits",
+      paragraphs: [
+        "According to ancient legend, King Solomon was gifted a brass and iron ring engraved with the Seal of God by the Archangel Michael. With this talisman, the monarch commanded not only earthly armies, but the seventy-two spirits of the Goetia—forcing them to reveal hidden sciences and raise the great Temple without the sound of iron tools.",
+        "Centuries later, seventeenth-century occultists compiled these alleged secrets into the Lemegeton, better known as The Lesser Key of Solomon. Its pages contain intricate geometric sigils, planetary hours, and protective circles designed to command spirits without being consumed by them.",
+        "Even today, the Solomonic pentacles and seals remain the visual foundation of Western ceremonial magic and gothic occult art."
+      ],
+      bookTitle: "The Lesser Key of Solomon (Illustrated Grimoire Edition)",
+      bookDesc: "Complete paperback edition featuring all 72 Goetic sigils, protective circles, and historical commentary.",
+      bookBtn: "View Solomon's Grimoire on Amazon UK \u2192",
+      bookUrl: "#"
+    },
+    {
+      cat: "Crossroads Spirits & Vodou Lore",
+      title: "Papa Legba: Guardian of the Gate",
+      sub: "West Africa & Haiti — Master of Crossroads & Communication",
+      paragraphs: [
+        "No ceremony begins without first saluting Papa Legba. Revered across Haitian Vodou and West African Yoruba traditions (as Eshu-Elegba), he stands at the spiritual crossroads between the mortal world and the invisible realm of the Lwa.",
+        "Often depicted as an old man leaning on a crooked cane, wearing a wide straw hat and smoking a pipe, Legba is accompanied by loyal dogs and holds the keys to every destiny. Because he speaks every human and spiritual tongue, no prayer or divination can pass through the veil unless he unlocks the gate.",
+        "To approach the crossroads with respect is to honour the truth that every choice opens one door while closing another."
+      ],
+      bookTitle: "Working Conjure: A Guide to Hoodoo Folk Magic & Rootwork",
+      bookDesc: "An acclaimed, respectful guide to crossroads traditions, ancestral veneration, herbs, and candle work.",
+      bookBtn: "View Book on Amazon UK \u2192",
+      bookUrl: "#"
+    },
+    {
+      cat: "Haunted Britain & Ghost Lore",
+      title: "The Phantom Nun of Borley Rectory",
+      sub: "Essex, England — 'The Most Haunted House in England'",
+      paragraphs: [
+        "Built in 1862 atop the ruins of a fourteenth-century Benedictine monastery in Essex, Borley Rectory quickly earned a chilling reputation. Witnesses reported phantom footsteps pacing empty corridors, stones thrown by unseen hands, and urgent messages scrawled across plaster walls.",
+        "Most famous of all was the melancholic apparition of a nun seen gliding along the 'Nun's Walk' at twilight. Local legend claimed she had been bricked up alive inside the monastery walls after attempting to elope with a monk—and when paranormal investigator Harry Price later excavated the cellar, skeletal remains of a young woman were uncovered.",
+        "Though the rectory burned to ashes in 1939, visitors still report cold spots and shadowy figures lingering beside the old churchyard."
+      ],
+      bookTitle: "Haunted Britain: A Guide to Supernatural Sites & Ghost Stories",
+      bookDesc: "Discover Britain's most chilling haunted manors, abbeys, and regional ghost legends in paperback.",
+      bookBtn: "Explore Haunted Britain Book \u2192",
+      bookUrl: "#"
+    },
+    {
+      cat: "Celtic Mythology & Fate",
+      title: "The Morr\u00edgan: Phantom Queen of Ravens",
+      sub: "Ancient Ireland — Goddess of War, Fate & Sovereignty",
+      paragraphs: [
+        "Before battle dawned over ancient Ireland, warriors scanned the mist for a hooded woman washing bloodstained armour at a river ford—an unmistakable omen from The Morr\u00edgan, the Phantom Queen. Capable of shifting effortlessly into a hooded crow, wolf, or eel, she wove the threads of victory and doom.",
+        "Far more than a deity of slaughter, The Morr\u00edgan was a fierce guardian of land sovereignty and prophecy. When the hero C\u00fa Chulainn spurned her aid, she foretold his downfall—and perched upon his shoulder in raven form at the moment of his death.",
+        "In modern witchcraft, she is invoked for fierce boundary-setting, reclaiming personal power, and facing inevitable endings without flinching."
+      ],
+      bookTitle: "The Morr\u00edgan: Celtic Goddess of Magick and Might",
+      bookDesc: "Explore Irish mythology, raven symbolism, and sovereignty rituals dedicated to the Phantom Queen.",
+      bookBtn: "View The Morr\u00edgan Book \u2192",
+      bookUrl: "#"
+    },
+    {
+      cat: "American & Southern Gothic Lore",
+      title: "The Bell Witch of Adams, Tennessee",
+      sub: "Tennessee, 1817 — The Poltergeist That Spoke",
+      paragraphs: [
+        "In the summer of 1817, farmer John Bell spotted a strange creature in his cornfield—a creature with the body of a dog and the head of a rabbit—which vanished when fired upon. Days later, the Bell family's wooden cabin erupted with frantic scratching on the walls, invisible chains dragging across floorboards, and sheets ripped from beds.",
+        "Unlike silent apparitions, the entity—calling itself 'Kate'—eventually spoke aloud in a clear, terrifying voice, reciting sermons word-for-word and vowing to torment John Bell until his death. Even future US President Andrew Jackson reportedly fled the property after his carriage wheels locked mysteriously in place.",
+        "To this day, it remains the only documented case in American history where a spirit was officially credited with causing a human death."
+      ],
+      bookTitle: "An Authenticated History of the Bell Witch",
+      bookDesc: "The classic 1894 firsthand account compiled from family diaries and eyewitness testimonies.",
+      bookBtn: "Read the Bell Witch Account \u2192",
+      bookUrl: "#"
+    }
+  ];
+
+  function mk(tag, cls, txt) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (txt) node.textContent = txt;
+    return node;
+  }
+
+  var now = new Date();
+  var startOfYear = new Date(now.getFullYear(), 0, 0);
+  var dayOfYear = Math.floor((now - startOfYear) / 86400000);
+  var activeIndex = dayOfYear % legends.length;
+
+  var container = document.querySelector(".container");
+  var moonBanner = document.querySelector(".moon-banner");
+  var tabsBar = document.querySelector(".tabs");
+  if (!container || !tabsBar) return;
+
+  var tabLore = mk("button", "tab-btn", "Lore & Legends");
+  tabsBar.appendChild(tabLore);
+
+  var lorePanel = mk("div", "panel");
+  container.appendChild(lorePanel);
+
+  var teaser = mk("div", "lore-teaser");
+  var teaserLeft = mk("div", "");
+  var todayStory = legends.slice(activeIndex, activeIndex + 1).pop();
+  teaserLeft.appendChild(mk("span", "lore-teaser-label", "\u2726 Tonight's Myth & Folklore"));
+  teaserLeft.appendChild(mk("div", "lore-teaser-title", todayStory.title));
+  var teaserBtn = mk("button", "shop-btn", "Read Legend & Grimoire \u2192");
+  teaser.appendChild(teaserLeft);
+  teaser.appendChild(teaserBtn);
+  if (moonBanner && moonBanner.nextSibling) {
+    container.insertBefore(teaser, moonBanner.nextSibling);
+  }
+
+  function openLoreTab(idx) {
+    if (typeof idx === "number") activeIndex = idx;
+    var allBtns = tabsBar.querySelectorAll(".tab-btn");
+    var allPanels = container.querySelectorAll(".panel");
+    for (var i = 0; i < allBtns.length; i++) {
+      allBtns.item(i).classList.toggle("active", allBtns.item(i) === tabLore);
+    }
+    for (var j = 0; j < allPanels.length; j++) {
+      allPanels.item(j).classList.toggle("active", allPanels.item(j) === lorePanel);
+    }
+    renderLegend();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  var existingBtns = tabsBar.querySelectorAll(".tab-btn");
+  for (var b = 0; b < existingBtns.length; b++) {
+    if (existingBtns.item(b) !== tabLore) {
+      existingBtns.item(b).addEventListener("click", function() {
+        tabLore.classList.remove("active");
+        lorePanel.classList.remove("active");
+      });
+    }
+  }
+
+  tabLore.addEventListener("click", function() { openLoreTab(); });
+  teaserBtn.addEventListener("click", function() { openLoreTab(dayOfYear % legends.length); });
+
+  function renderLegend() {
+    lorePanel.innerHTML = "";
+    var item = legends.slice(activeIndex, activeIndex + 1).pop();
+
+    var scrollBox = mk("div", "lore-scroll");
+    scrollBox.appendChild(mk("div", "lore-category", item.cat));
+    scrollBox.appendChild(mk("h2", "lore-heading", item.title));
+    scrollBox.appendChild(mk("div", "lore-subtitle", item.sub));
+
+    var body = mk("div", "lore-body");
+    for (var p = 0; p < item.paragraphs.length; p++) {
+      body.appendChild(mk("p", "", item.paragraphs.slice(p, p + 1).pop()));
+    }
+    scrollBox.appendChild(body);
+
+    var bookBox = mk("div", "lore-book-box");
+    var bookInfo = mk("div", "lore-book-info");
+    bookInfo.appendChild(mk("span", "lore-book-badge", "\u2726 Recommended Further Reading"));
+    bookInfo.appendChild(mk("div", "lore-book-title", item.bookTitle));
+    bookInfo.appendChild(mk("p", "lore-book-desc", item.bookDesc));
+    bookBox.appendChild(bookInfo);
+
+    var link = mk("a", "primary-btn", item.bookBtn);
+    link.style.textDecoration = "none";
+    link.href = item.bookUrl;
+    if (item.bookUrl !== "#") {
+      link.target = "_blank";
+      link.rel = "noopener sponsored";
+    } else {
+      link.addEventListener("click", function(ev) {
+        ev.preventDefault();
+        var toast = document.querySelector(".toast");
+        if (toast) {
+          toast.textContent = "Book link ready \u2014 paste your Amazon UK URL in index.html";
+          toast.classList.add("show");
+          setTimeout(function() { toast.classList.remove("show"); }, 2500);
+        }
+      });
+    }
+    bookBox.appendChild(link);
+    scrollBox.appendChild(bookBox);
+
+    var nav = mk("div", "lore-nav");
+    var prevBtn = mk("button", "secondary-btn", "\u2190 Previous Legend");
+    var countLbl = mk("span", "", "TALE " + (activeIndex + 1) + " OF " + legends.length);
+    countLbl.style.fontFamily = "Cinzel, serif";
+    countLbl.style.fontSize = "0.78rem";
+    countLbl.style.letterSpacing = "0.14em";
+    countLbl.style.color = "#968c9e";
+    var nextBtn = mk("button", "secondary-btn", "Next Legend \u2192");
+
+    prevBtn.addEventListener("click", function() {
+      activeIndex = (activeIndex - 1 + legends.length) % legends.length;
+      renderLegend();
+      window.scrollTo({ top: 140, behavior: "smooth" });
+    });
+    nextBtn.addEventListener("click", function() {
+      activeIndex = (activeIndex + 1) % legends.length;
+      renderLegend();
+      window.scrollTo({ top: 140, behavior: "smooth" });
+    });
+
+    nav.appendChild(prevBtn);
+    nav.appendChild(countLbl);
+    nav.appendChild(nextBtn);
+    scrollBox.appendChild(nav);
+
+    lorePanel.appendChild(scrollBox);
+    lorePanel.appendChild(mk("p", "disclosure", "Affiliate Disclosure: As an Amazon Associate and affiliate partner, Obsidian Arcana earns a small commission from qualifying book purchases at no extra cost to you."));
+  }
+
+  renderLegend();
+})();
+</script>
+
 </body>
 </html>
