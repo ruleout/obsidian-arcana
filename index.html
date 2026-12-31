@@ -1,4 +1,139 @@
-<body style=background:#09080c; color:#d4a37; text-align:center; padding-top:80px;" 
-<h1>OBSIDIAN ARCANA</h1> 
-  <p>Tarot & Moon Journal</p>
-</body>
+
+(function() {
+  var SHOPIFY_URL = "#YOUR-SHOPIFY-URL";
+
+  var cards = new Array(
+    new Array("0", "The Fool", "\uD83E\uDD8B", "Beginnings \u2022 Leap of Faith", "A threshold opens before you. Step into the unknown without demanding guarantees.", "Hesitation or distraction is clouding your path. Ground yourself before leaping."),
+    new Array("I", "The Magician", "\uD83D\uDD6F\uFE0F", "Manifestation \u2022 Willpower", "You hold every tool needed to shape your reality. Channel focused intention into action.", "Scattered energy or self-doubt is blocking your power. Reclaim your focus."),
+    new Array("II", "The High Priestess", "\uD83C\uDF19", "Intuition \u2022 Inner Knowing", "Silence the noise and trust your subconscious. Answers surface through quiet observation.", "You are ignoring your inner voice to please others. Listen within."),
+    new Array("III", "The Empress", "\uD83C\uDF3F", "Abundance \u2022 Creation", "Nurture what you want to grow. Creativity and abundance flow when you honour your craft.", "Creative stagnation or over-giving has drained your reserves. Pour devotion back into yourself."),
+    new Array("IV", "The Emperor", "\uD83D\uDC51", "Structure \u2022 Sovereignty", "Claim authority over your domain. Clear boundaries and discipline protect your vision.", "Rigidity or a power struggle is creating friction. Loosen your grip where control exhausts you."),
+    new Array("V", "The Hierophant", "\uD83D\uDDDD\uFE0F", "Tradition \u2022 Sacred Ritual", "Seek wisdom through established craft or personal ritual. A deeper framework supports you.", "Outdated rules no longer fit your spirit. Break away and write your own code."),
+    new Array("VI", "The Lovers", "\uD83D\uDDA4", "Alignment \u2022 Devotion", "A meaningful connection or soul-aligned choice stands before you. Choose your true values.", "Disharmony between head and heart signals misalignment. Re-evaluate your devotion."),
+    new Array("VII", "The Chariot", "\u2694\uFE0F", "Momentum \u2022 Determination", "Harness opposing forces and move forward with fierce resolve past obstacles.", "You are pushing against a locked door. Pause to realign before burning out."),
+    new Array("VIII", "Strength", "\uD83E\uDD81", "Quiet Courage \u2022 Resilience", "True power requires no force. Patience and calm self-mastery tame wild doubts.", "Inner insecurity is making you reactive. Treat your fears with gentleness."),
+    new Array("IX", "The Hermit", "\uD83C\uDFEE", "Solitude \u2022 Inner Truth", "Withdraw from the crowd to tend your own flame. Sacred solitude reveals clarity.", "Isolation has turned into avoidance. Let trusted allies back into your circle."),
+    new Array("X", "Wheel of Fortune", "\u2638\uFE0F", "Cycles \u2022 Turning Point", "The wheel turns in your favour. Fate is rearranging circumstances to open a new chapter.", "Resistance to natural change creates tension. Release what is ending."),
+    new Array("XI", "Justice", "\u2696\uFE0F", "Truth \u2022 Accountability", "Clarity cuts through illusion. Fair outcomes arrive\u2014stand firmly in your integrity.", "Something feels unbalanced or unspoken. Examine where avoidance delays truth."),
+    new Array("XII", "The Hanged Man", "\uD83D\uDD78\uFE0F", "Surrender \u2022 Perspective", "Suspend urgency and view things upside down. Surrendering control unlocks insight.", "Stalling out of fear keeps you suspended. Decide what you are willing to release."),
+    new Array("XIII", "Death", "\uD83D\uDC80", "Rebirth \u2022 Transformation", "An old skin is shedding completely. Deep transformation clears soil for new life.", "Clinging to a closed chapter prolongs discomfort. Let go and trust your rebirth."),
+    new Array("XIV", "Temperance", "\uD83C\uDFFA", "Alchemy \u2022 Equilibrium", "Blend contrasting elements with patience. Steady moderation brings lasting peace.", "Extremes are pulling you off centre. Restore balance by simplifying your energy."),
+    new Array("XV", "The Devil", "\u26D3\uFE0F", "Shadow Work \u2022 Liberation", "Examine what binds your attention. Awareness is the key that unlocks self-imposed chains.", "You are breaking free from an old attachment or habit. Claim your liberation."),
+    new Array("XVI", "The Tower", "\u26A1", "Revelation \u2022 Breakthrough", "False foundations crumble suddenly so truth can stand. This clearing frees you.", "You sense an inevitable shift before it strikes. Dismantle fragile habits voluntarily."),
+    new Array("XVII", "The Star", "\u2728", "Hope \u2022 Cosmic Guidance", "After storm clouds pass, starlight returns. Healing and inspiration illuminate your path.", "Discouragement has dimmed your spark. Reconnect with simple wonder under the night sky."),
+    new Array("XVIII", "The Moon", "\uD83D\uDC3A", "Illusion \u2022 Subconscious", "Navigate by intuition rather than fear, and pay attention to vivid dreams.", "Fog is lifting and hidden motives come to light. Trust emerging clarity."),
+    new Array("XIX", "The Sun", "\u2600\uFE0F", "Vitality \u2022 Radiance", "Warmth and unmistakable clarity shine on your efforts. Step forward openly.", "Overwork is muting your brightness. Reconnect with play and simple pleasures."),
+    new Array("XX", "Judgement", "\uD83C\uDFBA", "Awakening \u2022 Calling", "A deeper calling rises from within. Forgive past versions of yourself and step boldly.", "Self-doubt or regret is holding you back from answering your next chapter."),
+    new Array("XXI", "The World", "\uD83C\uDF0C", "Completion \u2022 Mastery", "A major cycle reaches triumphant completion. Celebrate how far you have travelled.", "Loose ends remain before full closure. Tie up unfinished business first.")
+  );
+
+  function el(tag, cls, txt) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (txt) n.textContent = txt;
+    return n;
+  }
+
+  var currentReading = new Array();
+
+  var topbar = el("div", "topbar");
+  var brand = el("a", "brand", "\u263D OBSIDIAN ARCANA");
+  brand.href = "#";
+  var shopTop = el("a", "shop-btn", "\u2726 Shop Decks & Altar Goods");
+  shopTop.href = SHOPIFY_URL;
+  shopTop.target = "_blank";
+  topbar.appendChild(brand);
+  topbar.appendChild(shopTop);
+  document.body.appendChild(topbar);
+
+  var container = el("div", "container");
+  document.body.appendChild(container);
+
+  var moonBanner = el("div", "moon-banner");
+  var moonIcon = el("div", "moon-icon", "\uD83C\uDF15");
+  var moonDetails = el("div", "moon-details");
+  var moonTitle = el("h2", "", "");
+  var moonMeta = el("div", "moon-meta", "");
+  var moonQuote = el("p", "italic-quote", "");
+  moonDetails.appendChild(moonTitle);
+  moonDetails.appendChild(moonMeta);
+  moonDetails.appendChild(moonQuote);
+  moonBanner.appendChild(moonIcon);
+  moonBanner.appendChild(moonDetails);
+  container.appendChild(moonBanner);
+
+  var tabs = el("div", "tabs");
+  var tabTarot = el("button", "tab-btn active", "Tarot Reading");
+  var tabJournal = el("button", "tab-btn", "Shadow & Moon Journal");
+  tabs.appendChild(tabTarot);
+  tabs.appendChild(tabJournal);
+  container.appendChild(tabs);
+
+  var tarotPanel = el("div", "panel active");
+  var controls = el("div", "spread-controls");
+  controls.appendChild(el("p", "", "Focus on your intention, take a slow breath, and draw from the Major Arcana."));
+  var btnGroup = el("div", "btn-group");
+  var drawOneBtn = el("button", "primary-btn", "\u2726 Pull Daily Card");
+  var drawThreeBtn = el("button", "secondary-btn", "\u2727 3-Card Past / Present / Future");
+  btnGroup.appendChild(drawOneBtn);
+  btnGroup.appendChild(drawThreeBtn);
+  controls.appendChild(btnGroup);
+  tarotPanel.appendChild(controls);
+
+  var cardsGrid = el("div", "cards-grid");
+  tarotPanel.appendChild(cardsGrid);
+
+  var readingFooter = el("div", "reading-footer");
+  var actionGroup = el("div", "btn-group");
+  var copyBtn = el("button", "secondary-btn", "Copy Reading for IG / TikTok");
+  var reflectBtn = el("button", "secondary-btn", "Reflect in Journal");
+  actionGroup.appendChild(copyBtn);
+  actionGroup.appendChild(reflectBtn);
+  readingFooter.appendChild(actionGroup);
+
+  var shopifyPromo = el("div", "shopify-promo");
+  shopifyPromo.appendChild(el("p", "", "Resonate with today's pull? Explore our gothic tarot decks, candles & shadow-work grimoires."));
+  var shopBottom = el("a", "shop-btn", "Visit the Apothecary Shop \u2192");
+  shopBottom.href = SHOPIFY_URL;
+  shopBottom.target = "_blank";
+  shopifyPromo.appendChild(shopBottom);
+  readingFooter.appendChild(shopifyPromo);
+  tarotPanel.appendChild(readingFooter);
+  container.appendChild(tarotPanel);
+
+  var journalPanel = el("div", "panel");
+  var journalBox = el("div", "journal-box");
+  var jTitle = el("h3", "", "Record Your Reflection");
+  jTitle.style.color = "var(--gold)";
+  var jSub = el("p", "", "Saved privately in your browser alongside today's lunar phase.");
+  jSub.style.fontSize = "0.85rem";
+  jSub.style.color = "var(--text-muted)";
+  jSub.style.fontFamily = "sans-serif";
+  var textarea = el("textarea", "");
+  textarea.placeholder = "What cards appeared today? What patterns or shadows are surfacing...";
+  var saveBtn = el("button", "primary-btn", "Save Entry");
+  journalBox.appendChild(jTitle);
+  journalBox.appendChild(jSub);
+  journalBox.appendChild(textarea);
+  journalBox.appendChild(saveBtn);
+  journalPanel.appendChild(journalBox);
+
+  var entryList = el("div", "entry-list");
+  journalPanel.appendChild(entryList);
+  container.appendChild(journalPanel);
+
+  var toast = el("div", "toast", "Saved");
+  document.body.appendChild(toast);
+
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("show");
+    setTimeout(function() { toast.classList.remove("show"); }, 2500);
+  }
+
+  function initMoon() {
+    var now = new Date();
+    var synodic = 29.53058867;
+    var known = new Date(Date.UTC(2000, 0, 6, 18, 14, 0));
+    var days = (now - known) / 86400000;
+    var ratio = (((days % synodic) + synodic) % synodic) / synodic;
