@@ -891,5 +891,137 @@ container.appendChild(journalPanel);
   renderCurios("All");
 })();
 </script>
+<style>
+  /* Side Grimoire Pillars */
+  .side-pillar {
+    position: fixed;
+    top: 72px;
+    bottom: 0;
+    width: 64px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    padding: 1.5rem 0;
+    pointer-events: none;
+    z-index: 10;
+    opacity: 0.65;
+  }
+  .side-pillar.left {
+    left: 14px;
+    border-right: 1px solid rgba(212, 175, 55, 0.14);
+  }
+  .side-pillar.right {
+    right: 14px;
+    border-left: 1px solid rgba(212, 175, 55, 0.14);
+  }
+  .pillar-line {
+    width: 1px;
+    flex: 1;
+    max-height: 55px;
+    background: linear-gradient(180deg, transparent, rgba(212, 175, 55, 0.45), transparent);
+  }
+  .pillar-svg {
+    width: 34px;
+    height: 34px;
+    stroke: #d4af37;
+    fill: none;
+    stroke-width: 1.3;
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+    margin: 0.4rem 0;
+  }
+
+  /* Bottom Altar Footer */
+  .gothic-footer {
+    max-width: 980px;
+    margin: 2rem auto 0;
+    padding: 2.5rem 1.5rem 3.5rem;
+    text-align: center;
+    border-top: 1px solid rgba(212, 175, 55, 0.25);
+    position: relative;
+  }
+  .footer-sigil-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+  }
+  .footer-rule {
+    height: 1px;
+    width: 90px;
+    background: linear-gradient(90deg, transparent, #d4af37, transparent);
+  }
+  .footer-mantra {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: #eae2d3;
+    margin-bottom: 0.6rem;
+  }
+  .footer-sub {
+    font-family: 'Cinzel', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #968c9e;
+  }
+
+  @media (max-width: 1120px) {
+    .side-pillar { display: none; }
+  }
+</style>
+
+<script>
+(function() {
+  // Triple Moon (Maiden, Mother, Crone)
+  var tripleMoon = '<svg class="pillar-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="10"/><path d="M18 20A14 14 0 0 0 18 44A11 11 0 0 1 18 20Z"/><path d="M46 20A14 14 0 0 1 46 44A11 11 0 0 0 46 20Z"/></svg>';
+  // Pentagram inside Circle
+  var pentagram = '<svg class="pillar-svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><polygon points="32,10 38,50 13,25 51,25 26,50"/></svg>';
+  // Triquetra / Ancient Knot
+  var triquetra = '<svg class="pillar-svg" viewBox="0 0 64 64"><circle cx="32" cy="34" r="14"/><path d="M32 10C42 26 46 38 16 44C28 24 36 24 48 44C18 38 22 26 32 10Z"/></svg>';
+  // Occult Crescent & Star
+  var crescentStar = '<svg class="pillar-svg" viewBox="0 0 64 64"><path d="M38 12A20 20 0 1 0 50 44A16 16 0 0 1 38 12Z"/><polygon points="44,20 46,25 51,25 47,28 48,33 44,30 40,33 41,28 37,25 42,25"/></svg>';
+
+  function buildPillar(sideClass) {
+    var pillar = document.createElement("div");
+    pillar.className = "side-pillar " + sideClass;
+    pillar.innerHTML =
+      tripleMoon +
+      '<div class="pillar-line"></div>' +
+      pentagram +
+      '<div class="pillar-line"></div>' +
+      triquetra +
+      '<div class="pillar-line"></div>' +
+      crescentStar;
+    document.body.appendChild(pillar);
+  }
+
+  buildPillar("left");
+  buildPillar("right");
+
+  // Ornate Bottom Altar Footer
+  var mantras = [
+    "As above, so below; as within, so without.",
+    "Even in the darkest moon, the silver thread remains.",
+    "What you seek in the cards is already waking within you.",
+    "Honour the shadow, for it proves you stand near the flame."
+  ];
+  var chosenMantra = mantras[Math.floor(Math.random() * mantras.length)];
+
+  var footer = document.createElement("footer");
+  footer.className = "gothic-footer";
+  footer.innerHTML =
+    '<div class="footer-sigil-row">' +
+      '<div class="footer-rule"></div>' +
+      tripleMoon +
+      '<div class="footer-rule"></div>' +
+    '</div>' +
+    '<p class="footer-mantra">"' + chosenMantra + '"</p>' +
+    '<p class="footer-sub">Obsidian Arcana &bull; Lunar Divination &amp; Shadow Grimoire</p>';
+  document.body.appendChild(footer);
+})();
+</script>
+
 </body>
 </html>
