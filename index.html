@@ -3,208 +3,447 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Obsidian Arcana - Tarot & Moon Journal</title>
+  <title>Obsidian Arcana — Gothic Tarot &amp; Lunar Grimoire</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
-      --bg-deep: #09080c;
-      --bg-card: #121018;
-      --bg-elevated: #1a1724;
+      --bg-void: #050407;
+      --bg-stone: #0d0b12;
+      --bg-velvet: #15101c;
       --gold: #d4af37;
-      --gold-soft: rgba(212, 175, 55, 0.25);
-      --crimson: #8b1e3f;
-      --text-main: #ede8f5;
-      --text-muted: #9c94ad;
-      --border: rgba(212, 175, 55, 0.25);
+      --gold-bright: #f3d576;
+      --gold-dim: rgba(212, 175, 55, 0.28);
+      --crimson: #7a142d;
+      --crimson-glow: rgba(138, 22, 50, 0.35);
+      --parchment: #eae2d3;
+      --ash: #968c9e;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
-      background-color: var(--bg-deep);
+      background-color: var(--bg-void);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(139, 30, 63, 0.16), transparent 40%),
-        radial-gradient(circle at 80% 85%, rgba(212, 175, 55, 0.09), transparent 45%);
-      color: var(--text-main);
-      font-family: Georgia, "Times New Roman", serif;
+        radial-gradient(ellipse at top, rgba(122, 20, 45, 0.22), transparent 55%),
+        radial-gradient(circle at 85% 90%, rgba(212, 175, 55, 0.08), transparent 45%),
+        radial-gradient(circle at 50% 50%, transparent 40%, #020203 100%);
+      color: var(--parchment);
+      font-family: 'Cormorant Garamond', Georgia, serif;
       min-height: 100vh;
       line-height: 1.6;
     }
+
     .topbar {
-      border-bottom: 1px solid var(--border);
-      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--gold-dim);
+      padding: 1.1rem 1.75rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 1rem;
-      background: rgba(9, 8, 12, 0.92);
+      background: rgba(5, 4, 7, 0.94);
+      box-shadow: 0 4px 25px rgba(0, 0, 0, 0.85);
       position: sticky;
       top: 0;
       z-index: 50;
     }
+
     .brand {
+      font-family: 'Cinzel Decorative', Georgia, serif;
       color: var(--gold);
-      font-size: 1.25rem;
-      font-weight: bold;
-      letter-spacing: 0.1em;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
       text-decoration: none;
+      text-shadow: 0 0 16px rgba(212, 175, 55, 0.35);
     }
+
     .shop-btn {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.18), rgba(139, 30, 63, 0.25));
+      background: linear-gradient(180deg, rgba(122, 20, 45, 0.45), rgba(21, 16, 28, 0.9));
       border: 1px solid var(--gold);
-      color: var(--gold);
-      padding: 0.5rem 1rem;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: bold;
+      color: var(--gold-bright);
+      padding: 0.55rem 1.2rem;
+      border-radius: 4px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       text-decoration: none;
-      letter-spacing: 0.05em;
+      box-shadow: inset 0 0 10px rgba(212, 175, 55, 0.15);
+      transition: all 0.25s ease;
     }
-    .shop-btn:hover { background: var(--gold); color: var(--bg-deep); }
-    .container { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+
+    .shop-btn:hover {
+      background: var(--gold);
+      color: var(--bg-void);
+      box-shadow: 0 0 20px var(--gold-dim);
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 2.2rem 1.25rem 4.5rem;
+    }
+
+    /* Cathedral Altar Banner */
     .moon-banner {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 1.5rem;
+      background: linear-gradient(180deg, var(--bg-velvet), var(--bg-stone));
+      border: 1px solid var(--gold-dim);
+      outline: 1px solid rgba(212, 175, 55, 0.1);
+      outline-offset: -6px;
+      border-radius: 8px;
+      padding: 1.75rem 2rem;
       display: flex;
       align-items: center;
-      gap: 1.5rem;
-      margin-bottom: 2rem;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+      gap: 1.75rem;
+      margin-bottom: 2.2rem;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.8), inset 0 0 30px rgba(122, 20, 45, 0.15);
     }
-    .moon-icon { font-size: 3.2rem; flex-shrink: 0; }
-    .moon-details h2 { font-size: 1.15rem; color: var(--gold); margin-bottom: 0.25rem; }
-    .moon-meta { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.4rem; font-family: sans-serif; }
-    .italic-quote { font-style: italic; font-size: 1.1rem; }
-    .tabs { display: flex; gap: 0.75rem; margin-bottom: 2rem; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; }
+
+    .moon-orb {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      background: radial-gradient(circle at 35% 35%, #2a2238, #07060a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.25), inset 0 0 12px rgba(212, 175, 55, 0.2);
+    }
+
+    .moon-details h2 {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      color: var(--gold);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.2rem;
+    }
+
+    .moon-meta {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin-bottom: 0.5rem;
+    }
+
+    .italic-quote {
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--parchment);
+    }
+
+    /* Gothic Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+      border-bottom: 1px solid var(--gold-dim);
+      padding-bottom: 1rem;
+    }
+
     .tab-btn {
       background: transparent;
       border: 1px solid transparent;
-      color: var(--text-muted);
-      padding: 0.55rem 1.1rem;
-      border-radius: 8px;
-      font-family: Georgia, serif;
-      font-size: 0.95rem;
+      color: var(--ash);
+      padding: 0.6rem 1.4rem;
+      border-radius: 4px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.88rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       cursor: pointer;
+      transition: all 0.2s;
     }
-    .tab-btn.active, .tab-btn:hover { color: var(--gold); border-color: var(--border); background: var(--bg-elevated); }
+
+    .tab-btn.active, .tab-btn:hover {
+      color: var(--gold-bright);
+      border-color: var(--gold-dim);
+      background: linear-gradient(180deg, rgba(122, 20, 45, 0.25), rgba(13, 11, 18, 0.9));
+    }
+
     .panel { display: none; }
     .panel.active { display: block; }
-    .spread-controls { text-align: center; margin-bottom: 2rem; }
-    .spread-controls p { color: var(--text-muted); margin-bottom: 1.2rem; font-size: 0.95rem; font-family: sans-serif; }
-    .btn-group { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
-    .primary-btn {
-      background: var(--gold);
-      color: var(--bg-deep);
-      border: none;
-      padding: 0.8rem 1.6rem;
-      border-radius: 8px;
-      font-family: Georgia, serif;
-      font-weight: bold;
-      font-size: 0.95rem;
-      cursor: pointer;
-    }
-    .secondary-btn {
-      background: var(--bg-elevated);
-      color: var(--text-main);
-      border: 1px solid var(--border);
-      padding: 0.8rem 1.4rem;
-      border-radius: 8px;
-      font-family: Georgia, serif;
-      font-size: 0.9rem;
-      cursor: pointer;
-    }
-    .secondary-btn:hover { border-color: var(--gold); color: var(--gold); }
-    .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-    .tarot-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold);
-      border-radius: 16px;
-      padding: 1.5rem;
+
+    .spread-controls {
       text-align: center;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+      margin-bottom: 2.2rem;
     }
-    .position-label { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.15em; color: var(--text-muted); margin-bottom: 0.75rem; display: block; font-family: sans-serif; }
-    .card-art {
-      width: 110px;
-      height: 165px;
-      margin: 0 auto 1rem;
+
+    .spread-controls p {
+      color: var(--ash);
+      margin-bottom: 1.4rem;
+      font-size: 1.2rem;
+      font-style: italic;
+    }
+
+    .btn-group {
+      display: flex;
+      justify-content: center;
+      gap: 1.1rem;
+      flex-wrap: wrap;
+    }
+
+    .primary-btn {
+      background: linear-gradient(180deg, #e5c358, #b89124);
+      color: #08060a;
+      border: 1px solid var(--gold-bright);
+      padding: 0.85rem 1.8rem;
+      border-radius: 4px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.25);
+      transition: transform 0.15s, box-shadow 0.2s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(212, 175, 55, 0.4);
+    }
+
+    .secondary-btn {
+      background: var(--bg-velvet);
+      color: var(--parchment);
+      border: 1px solid var(--gold-dim);
+      padding: 0.85rem 1.5rem;
+      border-radius: 4px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .secondary-btn:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+      background: rgba(122, 20, 45, 0.25);
+    }
+
+    /* Ornate Gothic Tarot Cards */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.8rem;
+      margin-top: 1.5rem;
+    }
+
+    .tarot-card {
+      background: linear-gradient(180deg, #16111f 0%, #0a080e 100%);
       border: 1px solid var(--gold);
-      border-radius: 10px;
-      background: radial-gradient(circle, #241d35 0%, #0d0b12 100%);
+      outline: 1px solid rgba(212, 175, 55, 0.22);
+      outline-offset: -7px;
+      border-radius: 12px;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      position: relative;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.85), inset 0 0 35px rgba(122, 20, 45, 0.18);
+    }
+
+    .position-label {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      color: var(--ash);
+      margin-bottom: 1rem;
+      display: block;
+    }
+
+    /* Cathedral Arch Frame */
+    .card-arch {
+      width: 124px;
+      height: 176px;
+      margin: 0 auto 1.15rem;
+      border: 1px solid var(--gold);
+      border-radius: 62px 62px 8px 8px;
+      background: radial-gradient(circle at 50% 40%, #261833 0%, #09070d 90%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      font-size: 2.6rem;
+      position: relative;
+      box-shadow: inset 0 0 22px rgba(0, 0, 0, 0.9), 0 0 18px rgba(212, 175, 55, 0.15);
+      transition: transform 0.5s ease;
     }
-    .card-art.reversed { transform: rotate(180deg); }
-    .card-numeral { font-size: 0.8rem; color: var(--gold); margin-top: 0.35rem; }
-    .card-title { font-size: 1.25rem; color: var(--gold); margin-bottom: 0.25rem; }
+
+    .card-arch.reversed {
+      transform: rotate(180deg);
+    }
+
+    .card-svg {
+      width: 54px;
+      height: 54px;
+      stroke: var(--gold-bright);
+      fill: none;
+      stroke-width: 1.5;
+      filter: drop-shadow(0 0 8px rgba(212, 175, 55, 0.45));
+    }
+
+    .card-numeral {
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      letter-spacing: 0.15em;
+      color: var(--gold);
+      margin-top: 0.65rem;
+    }
+
+    .card-title {
+      font-family: 'Cinzel Decorative', Georgia, serif;
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.35rem;
+      letter-spacing: 0.05em;
+    }
+
     .orientation-badge {
       display: inline-block;
-      font-size: 0.72rem;
-      padding: 0.15rem 0.6rem;
-      border-radius: 999px;
-      background: rgba(139, 30, 63, 0.35);
-      border: 1px solid rgba(139, 30, 63, 0.8);
-      color: #f3b8c8;
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      padding: 0.2rem 0.75rem;
+      border-radius: 2px;
+      background: rgba(122, 20, 45, 0.45);
+      border: 1px solid #a82443;
+      color: #f4c2ce;
       margin-bottom: 0.9rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
-      font-family: sans-serif;
+      letter-spacing: 0.14em;
     }
-    .card-keywords { font-size: 0.82rem; color: var(--gold); margin-bottom: 0.75rem; font-family: sans-serif; }
-    .card-meaning { font-size: 0.95rem; color: var(--text-main); text-align: left; font-family: sans-serif; }
+
+    .card-keywords {
+      font-family: 'Cinzel', serif;
+      font-size: 0.76rem;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+      margin-bottom: 0.85rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.15);
+      padding: 0.45rem 0;
+    }
+
+    .card-meaning {
+      font-size: 1.12rem;
+      color: var(--parchment);
+      text-align: left;
+      line-height: 1.65;
+    }
+
     .reading-footer {
-      margin-top: 2rem;
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem;
+      margin-top: 2.2rem;
+      background: linear-gradient(180deg, var(--bg-velvet), var(--bg-stone));
+      border: 1px solid var(--gold-dim);
+      border-radius: 8px;
+      padding: 1.75rem;
       display: none;
       flex-direction: column;
-      gap: 1rem;
+      gap: 1.2rem;
       align-items: center;
       text-align: center;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75);
     }
+
     .reading-footer.visible { display: flex; }
-    .shopify-promo { border-top: 1px solid var(--border); padding-top: 1rem; width: 100%; }
-    .shopify-promo p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 0.8rem; font-family: sans-serif; }
-    .journal-box { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 1.5rem; margin-bottom: 2rem; }
+
+    .shopify-promo {
+      border-top: 1px solid var(--gold-dim);
+      padding-top: 1.2rem;
+      width: 100%;
+    }
+
+    .shopify-promo p {
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--ash);
+      margin-bottom: 0.9rem;
+    }
+.journal-box {
+      background: linear-gradient(180deg, var(--bg-velvet), var(--bg-stone));
+      border: 1px solid var(--gold-dim);
+      border-radius: 8px;
+      padding: 1.75rem;
+      margin-bottom: 2rem;
+    }
+
+    .journal-box h3 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-size: 1.1rem;
+      letter-spacing: 0.08em;
+      margin-bottom: 0.25rem;
+    }
+
     textarea {
       width: 100%;
-      min-height: 120px;
-      background: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      color: var(--text-main);
+      min-height: 130px;
+      background: var(--bg-void);
+      border: 1px solid var(--gold-dim);
+      border-radius: 4px;
+      color: var(--parchment);
       padding: 1rem;
-      font-family: sans-serif;
-      font-size: 0.95rem;
-      margin: 0.8rem 0 1rem;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      margin: 0.9rem 0 1.1rem;
       resize: vertical;
     }
+
     textarea:focus { outline: none; border-color: var(--gold); }
+
     .entry-list { display: flex; flex-direction: column; gap: 1rem; }
-    .entry-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem; }
-    .entry-header { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--gold); margin-bottom: 0.5rem; font-family: sans-serif; }
+
+    .entry-card {
+      background: var(--bg-stone);
+      border: 1px solid var(--gold-dim);
+      border-radius: 6px;
+      padding: 1.3rem;
+    }
+
+    .entry-header {
+      display: flex;
+      justify-content: space-between;
+      font-family: 'Cinzel', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.12);
+      padding-bottom: 0.4rem;
+    }
+
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
+      bottom: 24px;
+      right: 24px;
       background: var(--gold);
-      color: var(--bg-deep);
-      padding: 0.7rem 1.2rem;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 0.85rem;
-      font-family: sans-serif;
+      color: var(--bg-void);
+      padding: 0.75rem 1.3rem;
+      border-radius: 4px;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s;
     }
+
     .toast.show { opacity: 1; }
-    @media (max-width: 600px) { .moon-banner { flex-direction: column; text-align: center; } }
+
+    @media (max-width: 600px) {
+      .moon-banner { flex-direction: column; text-align: center; }
+      .brand { font-size: 1.1rem; }
+    }
   </style>
 </head>
 <body>
@@ -212,29 +451,48 @@
 (function() {
   var SHOPIFY_URL = "#YOUR-SHOPIFY-URL";
 
+  function makeSvg(paths) {
+    return '<svg class="card-svg" viewBox="0 0 64 64" xmlns="http://w3.org">' + paths + '</svg>';
+  }
+
+  var sigils = {
+    moon: makeSvg('<path d="M40 12A22 22 0 1 0 52 44A18 18 0 0 1 40 12Z"/><circle cx="44" cy="22" r="1.5" fill="#f3d576"/><path d="M48 30L50 32L48 34L46 32Z" fill="#f3d576"/>'),
+    star: makeSvg('<polygon points="32,8 37,25 54,25 40,35 45,52 32,42 19,52 24,35 10,25 27,25"/><circle cx="32" cy="31" r="4"/>'),
+    sun: makeSvg('<circle cx="32" cy="32" r="11"/><line x1="32" y1="8" x2="32" y2="16"/><line x1="32" y1="48" x2="32" y2="56"/><line x1="8" y1="32" x2="16" y2="32"/><line x1="48" y1="32" x2="56" y2="32"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="43" y1="43" x2="49" y2="49"/><line x1="49" y1="15" x2="43" y2="21"/><line x1="21" y1="43" x2="15" y2="49"/>'),
+    wheel: makeSvg('<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="6"/><line x1="32" y1="12" x2="32" y2="52"/><line x1="12" y1="32" x2="52" y2="32"/><line x1="18" y1="18" x2="46" y2="46"/><line x1="46" y1="18" x2="18" y2="46"/>'),
+    skull: makeSvg('<path d="M20 36V28C20 19 25 14 32 14C39 14 44 19 44 28V36L40 40V48H24V40L20 36Z"/><circle cx="27" cy="28" r="3"/><circle cx="37" cy="28" r="3"/><line x1="28" y1="44" x2="28" y2="48"/><line x1="32" y1="44" x2="32" y2="48"/><line x1="36" y1="44" x2="36" y2="48"/>'),
+    dagger: makeSvg('<line x1="32" y1="8" x2="32" y2="44"/><polygon points="32,8 28,16 36,16"/><line x1="20" y1="44" x2="44" y2="44"/><line x1="32" y1="44" x2="32" y2="54"/><circle cx="32" cy="56" r="2.5"/>'),
+    key: makeSvg('<circle cx="32" cy="20" r="8"/><circle cx="32" cy="20" r="3"/><line x1="32" y1="28" x2="32" y2="54"/><line x1="32" y1="44" x2="40" y2="44"/><line x1="32" y1="50" x2="38" y2="50"/>'),
+    flame: makeSvg('<path d="M32 10C32 10 46 24 46 38C46 47 40 54 32 54C24 54 18 47 18 38C18 29 25 22 25 22C25 22 25 29 29 30C27 22 32 10 32 10Z"/><path d="M32 34C32 34 38 40 38 45C38 49 35 52 32 52C29 52 26 49 26 45C26 40 32 34 32 34Z"/>'),
+    eye: makeSvg('<path d="M8 32C15 20 23 16 32 16C41 16 49 20 56 32C49 44 41 48 32 48C23 48 15 44 8 32Z"/><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="3" fill="#f3d576"/>'),
+    crown: makeSvg('<polygon points="12,46 16,22 26,34 32,16 38,34 48,22 52,46"/><line x1="12" y1="50" x2="52" y2="50"/>'),
+    chalice: makeSvg('<path d="M20 14H44L41 28C40 34 36 37 32 37C28 37 24 34 23 28L20 14Z"/><line x1="32" y1="37" x2="32" y2="50"/><line x1="22" y1="50" x2="42" y2="50"/>'),
+    scales: makeSvg('<line x1="32" y1="12" x2="32" y2="52"/><line x1="14" y1="20" x2="50" y2="20"/><path d="M14 20L9 34H19L14 20Z"/><path d="M50 20L45 34H55L50 20Z"/><line x1="22" y1="52" x2="42" y2="52"/>')
+  };
+
   var cards = [
-    ["0", "The Fool", "\uD83E\uDD8B", "Beginnings \u2022 Leap of Faith \u2022 Freedom", "A threshold opens before you. Step into the unknown without demanding guarantees; fresh energy rewards bold curiosity.", "Hesitation or reckless distraction is clouding your path. Ground yourself before leaping into a new commitment."],
-    ["I", "The Magician", "\uD83D\uDD6F\uFE0F", "Manifestation \u2022 Willpower \u2022 Alchemy", "You already hold every tool needed to shape your reality. Channel focused intention into decisive action today.", "Scattered energy or self-doubt is blocking your power. Reclaim your focus instead of waiting for outside permission."],
-    ["II", "The High Priestess", "\uD83C\uDF19", "Intuition \u2022 Mystery \u2022 Inner Knowing", "Silence the noise and trust your subconscious. Answers are surfacing through dreams, gut instincts, and quiet observation.", "You are ignoring your inner voice to please others. Step back from external opinions and listen within."],
-    ["III", "The Empress", "\uD83C\uDF3F", "Abundance \u2022 Sensuality \u2022 Creation", "Nurture what you want to grow. Creativity, comfort, and magnetic abundance flow naturally when you honour your body and craft.", "Creative stagnation or over-giving has drained your reserves. Pour your devotion back into yourself first."],
-    ["IV", "The Emperor", "\uD83D\uDC51", "Structure \u2022 Sovereignty \u2022 Boundaries", "Claim authority over your domain. Clear boundaries, discipline, and strategic structure will protect your long-term vision.", "Rigidity or a power struggle is creating friction. Loosen your grip where control has turned into exhaustion."],
-    ["V", "The Hierophant", "\uD83D\uDDDD\uFE0F", "Tradition \u2022 Sacred Knowledge \u2022 Ritual", "Seek wisdom through established craft, study, or personal ritual. A deeper spiritual framework supports your next step.", "Outdated rules no longer fit your spirit. Break away from inherited expectations and write your own code."],
- ["VI", "The Lovers", "\uD83D\uDDA4", "Alignment \u2022 Devotion \u2022 Choice", "A meaningful connection or soul-aligned choice stands before you. Choose what reflects your deepest values.", "Disharmony between head and heart signals misalignment. Re-evaluate where your devotion is truly going."],
-    ["VII", "The Chariot", "\u2694\uFE0F", "Momentum \u2022 Victory \u2022 Determination", "Harness opposing forces and move forward with fierce resolve. Focused willpower carries you past obstacles.", "You are pushing against a locked door. Pause to realign your direction before burning out your momentum."],
-    ["VIII", "Strength", "\uD83E\uDD81", "Quiet Courage \u2022 Grace \u2022 Resilience", "True power requires no force. Compassion, patience, and calm self-mastery tame even the wildest doubts.", "Inner insecurity is making you reactive. Treat your fears with gentleness rather than harsh self-judgment."],
-    ["IX", "The Hermit", "\uD83C\uDFEE", "Solitude \u2022 Lantern \u2022 Inner Truth", "Withdraw from the crowd to tend your own flame. Sacred solitude reveals clarity that noise never could.", "Isolation has turned into avoidance. When you are ready, let trusted allies back into your circle."],
-    ["X", "Wheel of Fortune", "\u2638\uFE0F", "Cycles \u2022 Destiny \u2022 Turning Point", "The wheel turns in your favour. Embrace unexpected shifts\u2014fate is rearranging circumstances to open a new chapter.", "Resistance to natural change creates unnecessary tension. Release what is ending so the next cycle can begin."],
-    ["XI", "Justice", "\u2696\uFE0F", "Truth \u2022 Balance \u2022 Accountability", "Clarity cuts through illusion. Fair outcomes and honest reckoning arrive\u2014stand firmly in your integrity.", "Something feels unbalanced or unspoken. Examine where avoidance is delaying a necessary truth."],
-    ["XII", "The Hanged Man", "\uD83D\uDD78\uFE0F", "Surrender \u2022 New Perspective \u2022 Pause", "Suspend urgency and view the situation upside down. Surrendering control unlocks an insight invisible from the rush.", "Stalling out of fear keeps you suspended. Decide what you are willing to release so movement can resume."],
-    ["XIII", "Death", "\uD83D\uDC80", "Rebirth \u2022 Shedding \u2022 Transformation", "An old skin is shedding completely. Honour the ending without clinging\u2014deep transformation clears soil for new life.", "Clinging to a chapter that has already closed prolongs discomfort. Let go and trust your rebirth."],
-    ["XIV", "Temperance", "\uD83C\uDFFA", "Alchemy \u2022 Patience \u2022 Equilibrium", "Blend contrasting elements with patience. Steady moderation and emotional alchemy bring lasting peace.", "Extremes are pulling you off centre. Restore balance by simplifying your energy and pacing yourself."],
-    ["XV", "The Devil", "\u26D3\uFE0F", "Shadow Work \u2022 Desire \u2022 Liberation", "Examine what binds your attention\u2014obsession, toxic patterns, or self-imposed chains. Awareness is the key that unlocks them.", "You are breaking free from an old attachment or limiting habit. Claim your liberation without looking back."],
-    ["XVI", "The Tower", "\u26A1", "Revelation \u2022 Awakening \u2022 Breakthrough", "False foundations crumble suddenly so truth can stand. Though startling, this clearing frees you from fragile illusions.", "You are sensing an inevitable shift before it strikes. Dismantle what isn't working voluntarily to soften the fall."],
-    ["XVII", "The Star", "\u2728", "Hope \u2022 Renewal \u2022 Cosmic Guidance", "After storm clouds pass, starlight returns. Healing, inspiration, and quiet faith illuminate your path forward.", "Discouragement has dimmed your spark. Step outside under the night sky and reconnect with simple wonder."],
-    ["XVIII", "The Moon", "\uD83D\uDC3A", "Illusion \u2022 Dreams \u2022 Subconscious", "Not everything is visible in silver shadow. Navigate by intuition rather than fear, and pay attention to vivid dreams.", "Fog is lifting and hidden motives are coming to light. Trust the clarity emerging from recent confusion."],
-    ["XIX", "The Sun", "\u2600\uFE0F", "Vitality \u2022 Clarity \u2022 Radiance", "Warmth and unmistakable clarity shine on your efforts. Step forward openly\u2014joy and success thrive in the light.", "Clouded optimism or overwork is muting your brightness. Reconnect with play and simple pleasures."],
-    ["XX", "Judgement", "\uD83C\uDFBA", "Awakening \u2022 Calling \u2022 Reckoning", "A deeper calling rises from within. Forgive past versions of yourself and step boldly into who you are becoming.", "Self-doubt or lingering regret is holding you back from answering your next chapter."],
-    ["XXI", "The World", "\uD83C\uDF0C", "Completion \u2022 Wholeness \u2022 Mastery", "A major cycle reaches triumphant completion. Celebrate how far you have travelled before beginning your next ascent.", "Loose ends remain before full closure. Tie up unfinished business so you can step forward unburdened."]
+    ["0", "The Fool", "star", "Beginnings \u2022 Leap of Faith \u2022 Freedom", "A threshold opens before you. Step into the unknown without demanding guarantees; fresh energy rewards bold curiosity.", "Hesitation or reckless distraction is clouding your path. Ground yourself before leaping into a new commitment."],
+    ["I", "The Magician", "flame", "Manifestation \u2022 Willpower \u2022 Alchemy", "You already hold every tool needed to shape your reality. Channel focused intention into decisive action today.", "Scattered energy or self-doubt is blocking your power. Reclaim your focus instead of waiting for outside permission."],
+    ["II", "The High Priestess", "moon", "Intuition \u2022 Mystery \u2022 Inner Knowing", "Silence the noise and trust your subconscious. Answers are surfacing through dreams, gut instincts, and quiet observation.", "You are ignoring your inner voice to please others. Step back from external opinions and listen within."],
+    ["III", "The Empress", "chalice", "Abundance \u2022 Sensuality \u2022 Creation", "Nurture what you want to grow. Creativity, comfort, and magnetic abundance flow naturally when you honour your body and craft.", "Creative stagnation or over-giving has drained your reserves. Pour your devotion back into yourself first."],
+    ["IV", "The Emperor", "crown", "Structure \u2022 Sovereignty \u2022 Boundaries", "Claim authority over your domain. Clear boundaries, discipline, and strategic structure will protect your long-term vision.", "Rigidity or a power struggle is creating friction. Loosen your grip where control has turned into exhaustion."],
+    ["V", "The Hierophant", "key", "Tradition \u2022 Sacred Knowledge \u2022 Ritual", "Seek wisdom through established craft, study, or personal ritual. A deeper spiritual framework supports your next step.", "Outdated rules no longer fit your spirit. Break away from inherited expectations and write your own code."],
+    ["VI", "The Lovers", "chalice", "Alignment \u2022 Devotion \u2022 Choice", "A meaningful connection or soul-aligned choice stands before you. Choose what reflects your deepest values.", "Disharmony between head and heart signals misalignment. Re-evaluate where your devotion is truly going."],
+    ["VII", "The Chariot", "dagger", "Momentum \u2022 Victory \u2022 Determination", "Harness opposing forces and move forward with fierce resolve. Focused willpower carries you past obstacles.", "You are pushing against a locked door. Pause to realign your direction before burning out your momentum."],
+    ["VIII", "Strength", "crown", "Quiet Courage \u2022 Grace \u2022 Resilience", "True power requires no force. Compassion, patience, and calm self-mastery tame even the wildest doubts.", "Inner insecurity is making you reactive. Treat your fears with gentleness rather than harsh self-judgment."],
+    ["IX", "The Hermit", "flame", "Solitude \u2022 Lantern \u2022 Inner Truth", "Withdraw from the crowd to tend your own flame. Sacred solitude reveals clarity that noise never could.", "Isolation has turned into avoidance. When you are ready, let trusted allies back into your circle."],
+    ["X", "Wheel of Fortune", "wheel", "Cycles \u2022 Destiny \u2022 Turning Point", "The wheel turns in your favour. Embrace unexpected shifts\u2014fate is rearranging circumstances to open a new chapter.", "Resistance to natural change creates unnecessary tension. Release what is ending so the next cycle can begin."],
+    ["XI", "Justice", "scales", "Truth \u2022 Balance \u2022 Accountability", "Clarity cuts through illusion. Fair outcomes and honest reckoning arrive\u2014stand firmly in your integrity.", "Something feels unbalanced or unspoken. Examine where avoidance is delaying a necessary truth."],
+    ["XII", "The Hanged Man", "eye", "Surrender \u2022 New Perspective \u2022 Pause", "Suspend urgency and view the situation upside down. Surrendering control unlocks an insight invisible from the rush.", "Stalling out of fear keeps you suspended. Decide what you are willing to release so movement can resume."],
+    ["XIII", "Death", "skull", "Rebirth \u2022 Shedding \u2022 Transformation", "An old skin is shedding completely. Honour the ending without clinging\u2014deep transformation clears soil for new life.", "Clinging to a chapter that has already closed prolongs discomfort. Let go and trust your rebirth."],
+    ["XIV", "Temperance", "chalice", "Alchemy \u2022 Patience \u2022 Equilibrium", "Blend contrasting elements with patience. Steady moderation and emotional alchemy bring lasting peace.", "Extremes are pulling you off centre. Restore balance by simplifying your energy and pacing yourself."],
+    ["XV", "The Devil", "key", "Shadow Work \u2022 Desire \u2022 Liberation", "Examine what binds your attention\u2014obsession, toxic patterns, or self-imposed chains. Awareness is the key that unlocks them.", "You are breaking free from an old attachment or limiting habit. Claim your liberation without looking back."],
+["XVI", "The Tower", "dagger", "Revelation \u2022 Awakening \u2022 Breakthrough", "False foundations crumble suddenly so truth can stand. Though startling, this clearing frees you from fragile illusions.", "You are sensing an inevitable shift before it strikes. Dismantle what isn't working voluntarily to soften the fall."],
+    ["XVII", "The Star", "star", "Hope \u2022 Renewal \u2022 Cosmic Guidance", "After storm clouds pass, starlight returns. Healing, inspiration, and quiet faith illuminate your path forward.", "Discouragement has dimmed your spark. Step outside under the night sky and reconnect with simple wonder."],
+    ["XVIII", "The Moon", "moon", "Illusion \u2022 Dreams \u2022 Subconscious", "Not everything is visible in silver shadow. Navigate by intuition rather than fear, and pay attention to vivid dreams.", "Fog is lifting and hidden motives are coming to light. Trust the clarity emerging from recent confusion."],
+    ["XIX", "The Sun", "sun", "Vitality \u2022 Clarity \u2022 Radiance", "Warmth and unmistakable clarity shine on your efforts. Step forward openly\u2014joy and success thrive in the light.", "Clouded optimism or overwork is muting your brightness. Reconnect with play and simple pleasures."],
+    ["XX", "Judgement", "eye", "Awakening \u2022 Calling \u2022 Reckoning", "A deeper calling rises from within. Forgive past versions of yourself and step boldly into who you are becoming.", "Self-doubt or lingering regret is holding you back from answering your next chapter."],
+    ["XXI", "The World", "wheel", "Completion \u2022 Wholeness \u2022 Mastery", "A major cycle reaches triumphant completion. Celebrate how far you have travelled before beginning your next ascent.", "Loose ends remain before full closure. Tie up unfinished business so you can step forward unburdened."]
   ];
 
   function el(tag, cls, txt) {
@@ -249,7 +507,7 @@
   var topbar = el("div", "topbar");
   var brand = el("a", "brand", "\u263D OBSIDIAN ARCANA");
   brand.href = "#";
-  var shopTop = el("a", "shop-btn", "\u2726 Shop Decks & Altar Goods");
+  var shopTop = el("a", "shop-btn", "\u2726 Apothecary & Decks");
   shopTop.href = SHOPIFY_URL;
   shopTop.target = "_blank";
   shopTop.rel = "noopener";
@@ -261,28 +519,29 @@
   document.body.appendChild(container);
 
   var moonBanner = el("div", "moon-banner");
-  var moonIcon = el("div", "moon-icon", "\uD83C\uDF15");
+  var moonOrb = el("div", "moon-orb");
+  moonOrb.innerHTML = makeSvg('<path d="M40 12A22 22 0 1 0 52 44A18 18 0 0 1 40 12Z"/><circle cx="44" cy="22" r="1.5" fill="#f3d576"/>');
   var moonDetails = el("div", "moon-details");
-  var moonTitle = el("h2", "", "Calculating Lunar Phase...");
+  var moonTitle = el("h2", "", "Divining Lunar Phase...");
   var moonMeta = el("div", "moon-meta", "");
   var moonQuote = el("p", "italic-quote", "");
   moonDetails.appendChild(moonTitle);
   moonDetails.appendChild(moonMeta);
   moonDetails.appendChild(moonQuote);
-  moonBanner.appendChild(moonIcon);
+  moonBanner.appendChild(moonOrb);
   moonBanner.appendChild(moonDetails);
   container.appendChild(moonBanner);
 
   var tabs = el("div", "tabs");
-  var tabTarot = el("button", "tab-btn active", "Tarot Reading");
-  var tabJournal = el("button", "tab-btn", "Shadow & Moon Journal");
+  var tabTarot = el("button", "tab-btn active", "Tarot Sanctum");
+  var tabJournal = el("button", "tab-btn", "Shadow Grimoire");
   tabs.appendChild(tabTarot);
   tabs.appendChild(tabJournal);
   container.appendChild(tabs);
 
   var tarotPanel = el("div", "panel active");
   var controls = el("div", "spread-controls");
-  var promptText = el("p", "", "Focus on your intention, take a slow breath, and draw from the Major Arcana.");
+  var promptText = el("p", "", "Quiet your mind, focus on your question, and draw from the Major Arcana.");
   var btnGroup = el("div", "btn-group");
   var drawOneBtn = el("button", "primary-btn", "\u2726 Pull Daily Card");
   var drawThreeBtn = el("button", "secondary-btn", "\u2727 3-Card Past / Present / Future");
@@ -298,14 +557,14 @@
   var readingFooter = el("div", "reading-footer");
   var actionGroup = el("div", "btn-group");
   var copyBtn = el("button", "secondary-btn", "Copy Reading for IG / TikTok");
-  var reflectBtn = el("button", "secondary-btn", "Reflect in Journal");
+  var reflectBtn = el("button", "secondary-btn", "Inscribe in Grimoire");
   actionGroup.appendChild(copyBtn);
   actionGroup.appendChild(reflectBtn);
   readingFooter.appendChild(actionGroup);
 
   var shopifyPromo = el("div", "shopify-promo");
-  var promoText = el("p", "", "Resonate with today's pull? Explore our physical gothic tarot decks, candles & shadow-work grimoires.");
-  var shopBottom = el("a", "shop-btn", "Visit the Apothecary Shop \u2192");
+  var promoText = el("p", "", "Resonate with tonight's omen? Explore our physical gothic tarot decks, ritual candles & shadow-work grimoires.");
+  var shopBottom = el("a", "shop-btn", "Enter the Apothecary Shop \u2192");
   shopBottom.href = SHOPIFY_URL;
   shopBottom.target = "_blank";
   shopBottom.rel = "noopener";
@@ -317,15 +576,14 @@
 
   var journalPanel = el("div", "panel");
   var journalBox = el("div", "journal-box");
-  var jTitle = el("h3", "", "Record Your Reflection");
-  jTitle.style.color = "var(--gold)";
-  var jSub = el("p", "", "Saved privately in your browser alongside today's lunar phase.");
-  jSub.style.fontSize = "0.85rem";
-  jSub.style.color = "var(--text-muted)";
-  jSub.style.fontFamily = "sans-serif";
+  var jTitle = el("h3", "", "Inscribe Your Shadow Reflection");
+  var jSub = el("p", "", "Stored privately within your browser alongside tonight's lunar phase.");
+  jSub.style.fontSize = "1.05rem";
+  jSub.style.fontStyle = "italic";
+  jSub.style.color = "var(--ash)";
   var textarea = el("textarea", "");
-  textarea.placeholder = "What cards appeared today? What patterns or shadows are surfacing...";
-  var saveBtn = el("button", "primary-btn", "Save Entry");
+  textarea.placeholder = "Which archetypes crossed your path tonight? Record your visions and shadows...";
+  var saveBtn = el("button", "primary-btn", "Seal Entry");
   journalBox.appendChild(jTitle);
   journalBox.appendChild(jSub);
   journalBox.appendChild(textarea);
@@ -354,16 +612,15 @@
     var ratio = pos / synodic;
     var illum = Math.round((1 - Math.cos(ratio * 2 * Math.PI)) / 2 * 100);
 
-    var name = "Waning Crescent", icon = "\uD83C\uDF18", guide = "Surrender to rest and dreamwork before the dark moon resets the wheel.";
-    if (ratio < 0.03 || ratio >= 0.97) { name = "New Moon"; icon = "\uD83C\uDF11"; guide = "Dark sky, blank slate. Plant quiet intentions in the soil of tonight's stillness."; }
-        else if (ratio < 0.22) { name = "Waxing Crescent"; icon = "\uD83C\uDF12"; guide = "A silver sliver returns. Nurture emerging ideas and take your first deliberate step."; }
-    else if (ratio < 0.28) { name = "First Quarter"; icon = "\uD83C\uDF13"; guide = "Half-lit tension calls for courage. Push past resistance and commit to your path."; }
-    else if (ratio < 0.47) { name = "Waxing Gibbous"; icon = "\uD83C\uDF14"; guide = "Momentum builds toward fullness. Refine your craft and trust the unfolding process."; }
-    else if (ratio < 0.53) { name = "Full Moon"; icon = "\uD83C\uDF15"; guide = "Peak illumination. Shadows are revealed, emotions crest, and truth stands undeniable."; }
-    else if (ratio < 0.72) { name = "Waning Gibbous"; icon = "\uD83C\uDF16"; guide = "Share what you have harvested. Reflect with gratitude and release excess weight."; }
-    else if (ratio < 0.78) { name = "Last Quarter"; icon = "\uD83C\uDF17"; guide = "A threshold of release. Cut ties with drained habits and clear space for renewal."; }
+    var name = "Waning Crescent", guide = "Surrender to rest and dreamwork before the dark moon resets the wheel.";
+    if (ratio < 0.03 || ratio >= 0.97) { name = "New Moon"; guide = "Dark sky, blank slate. Plant quiet intentions in the soil of tonight's stillness."; }
+    else if (ratio < 0.22) { name = "Waxing Crescent"; guide = "A silver sliver returns. Nurture emerging ideas and take your first deliberate step."; }
+    else if (ratio < 0.28) { name = "First Quarter"; guide = "Half-lit tension calls for courage. Push past resistance and commit to your path."; }
+    else if (ratio < 0.47) { name = "Waxing Gibbous"; guide = "Momentum builds toward fullness. Refine your craft and trust the unfolding process."; }
+    else if (ratio < 0.53) { name = "Full Moon"; guide = "Peak illumination. Shadows are revealed, emotions crest, and truth stands undeniable."; }
+    else if (ratio < 0.72) { name = "Waning Gibbous"; guide = "Share what you have harvested. Reflect with gratitude and release excess weight."; }
+    else if (ratio < 0.78) { name = "Last Quarter"; guide = "A threshold of release. Cut ties with drained habits and clear space for renewal."; }
 
-    moonIcon.textContent = icon;
     moonTitle.textContent = name + " \u2022 " + illum + "% Illuminated";
     moonMeta.textContent = now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     moonQuote.textContent = '"' + guide + '"';
@@ -371,28 +628,30 @@
 
   function drawCards(count) {
     cardsGrid.innerHTML = "";
-    currentReading = [];
+    currentReading = new Array();
     var deck = cards.slice();
-    var labels = count === 1 ? ["Today's Guidance"] : ["The Past", "The Present", "The Path Ahead"];
+    var labels = count === 1 ? new Array("Tonight's Omen") : new Array("The Past", "The Present", "The Path Ahead");
 
     for (var i = 0; i < count; i++) {
       var idx = Math.floor(Math.random() * deck.length);
-      var c = deck.splice(idx, 1)[0];
+      var c = deck.splice(idx, 1).pop();
       var rev = Math.random() < 0.35;
-      currentReading.push({ pos: labels[i], c: c, rev: rev });
+      currentReading.push({ pos: labels.slice(i, i + 1).pop(), c: c, rev: rev });
 
       var cardEl = el("div", "tarot-card");
-      cardEl.appendChild(el("span", "position-label", labels[i]));
+      cardEl.appendChild(el("span", "position-label", labels.slice(i, i + 1).pop()));
 
-      var art = el("div", rev ? "card-art reversed" : "card-art");
-      art.appendChild(el("span", "", c[2]));
-      art.appendChild(el("span", "card-numeral", c[0]));
-      cardEl.appendChild(art);
+      var arch = el("div", rev ? "card-arch reversed" : "card-arch");
+      var sigilWrap = el("div", "");
+      sigilWrap.innerHTML = sigils[c.slice(2, 3).pop()];
+      arch.appendChild(sigilWrap);
+      arch.appendChild(el("span", "card-numeral", c.slice(0, 1).pop()));
+      cardEl.appendChild(arch);
 
-      cardEl.appendChild(el("h3", "card-title", c[1]));
+      cardEl.appendChild(el("h3", "card-title", c.slice(1, 2).pop()));
       cardEl.appendChild(el("span", "orientation-badge", rev ? "Reversed" : "Upright"));
-      cardEl.appendChild(el("div", "card-keywords", c[3]));
-      cardEl.appendChild(el("p", "card-meaning", rev ? c[5] : c[4]));
+      cardEl.appendChild(el("div", "card-keywords", c.slice(3, 4).pop()));
+      cardEl.appendChild(el("p", "card-meaning", rev ? c.slice(5, 6).pop() : c.slice(4, 5).pop()));
 
       cardsGrid.appendChild(cardEl);
     }
@@ -409,17 +668,16 @@
   function renderEntries() {
     entryList.innerHTML = "";
     var saved = localStorage.getItem("obsidian_journal");
-    var entries = saved ? JSON.parse(saved) : [];
+    var entries = saved ? JSON.parse(saved) : new Array();
     for (var i = 0; i < entries.length; i++) {
-      var e = entries[i];
+      var e = entries.slice(i, i + 1).pop();
       var card = el("div", "entry-card");
       var head = el("div", "entry-header");
       head.appendChild(el("span", "", e.moon));
       head.appendChild(el("span", "", e.date));
       var body = el("p", "", e.text);
-      body.style.whiteSpace = "pre-line";
-      body.style.fontSize = "0.92rem";
-      body.style.fontFamily = "sans-serif";
+body.style.whiteSpace = "pre-line";
+      body.style.fontSize = "1.1rem";
       card.appendChild(head);
       card.appendChild(body);
       entryList.appendChild(card);
@@ -435,19 +693,19 @@
     if (!currentReading.length) return;
     var text = "\u263D OBSIDIAN ARCANA (" + moonTitle.textContent + ")\n\n";
     for (var i = 0; i < currentReading.length; i++) {
-      var r = currentReading[i];
-      text += "\u2726 " + r.pos + ": " + r.c[1] + " (" + (r.rev ? "Reversed" : "Upright") + ")\n\"" + (r.rev ? r.c[5] : r.c[4]) + "\"\n\n";
+      var r = currentReading.slice(i, i + 1).pop();
+      text += "\u2726 " + r.pos + ": " + r.c.slice(1, 2).pop() + " (" + (r.rev ? "Reversed" : "Upright") + ")\n\"" + (r.rev ? r.c.slice(5, 6).pop() : r.c.slice(4, 5).pop()) + "\"\n\n";
     }
     navigator.clipboard.writeText(text.trim());
-    showToast("Reading copied for IG / TikTok!");
+    showToast("Omen copied for IG / TikTok!");
   });
 
   reflectBtn.addEventListener("click", function() {
     if (!currentReading.length) return;
-    var parts = [];
+    var parts = new Array();
     for (var i = 0; i < currentReading.length; i++) {
-      var r = currentReading[i];
-      parts.push(r.pos + ": " + r.c[1] + " (" + (r.rev ? "Reversed" : "Upright") + ")");
+      var r = currentReading.slice(i, i + 1).pop();
+      parts.push(r.pos + ": " + r.c.slice(1, 2).pop() + " (" + (r.rev ? "Reversed" : "Upright") + ")");
     }
     textarea.value = "Cards Drawn \u2014 " + parts.join(" | ") + "\n\nReflection: ";
     switchTab(false);
@@ -458,7 +716,7 @@
     var text = textarea.value.trim();
     if (!text) return;
     var saved = localStorage.getItem("obsidian_journal");
-    var entries = saved ? JSON.parse(saved) : [];
+    var entries = saved ? JSON.parse(saved) : new Array();
     entries.unshift({
       date: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
       moon: moonTitle.textContent,
@@ -467,7 +725,7 @@
     localStorage.setItem("obsidian_journal", JSON.stringify(entries));
     textarea.value = "";
     renderEntries();
-    showToast("Journal entry saved");
+    showToast("Inscribed in Grimoire");
   });
 
   calculateMoonPhase();
